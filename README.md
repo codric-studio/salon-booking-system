@@ -23,4 +23,4 @@ A clean, multi-step appointment booking system built for salons and beauty studi
 Built as a portfolio demo targeting local Lahore businesses — salons, beauty lounges, and studios looking to offer online appointment booking.
 
 ## About Codric
-[Codric](https://www.linkedin.com/company/codric-studio) is a Lahore-based software house building websites and web apps for small and growing businesses.
+[Codric](https://www.linkedin.com/company/codric) is a Lahore-based software house building websites and web apps for small and growing businesses.
