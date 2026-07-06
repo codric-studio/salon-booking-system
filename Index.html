@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>your-studio-name — Book an Appointment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="ns-shell">
+  <div class="ns-header">
+    <div class="ns-eyebrow">your-studio-name · Lahore</div>
+    <h1 class="ns-title">Book your appointment</h1>
+    <p class="ns-sub">Pick a service, find a time that suits you, and you're booked.</p>
+  </div>
+
+  <div class="ns-steps" id="ns-steps"></div>
+
+  <div class="ns-card">
+
+    <!-- Step 0: Service -->
+    <section class="ns-panel" id="panel-0">
+      <h2 class="ns-section-title">What are you booking?</h2>
+      <div class="ns-service-grid" id="service-grid"></div>
+      <div class="ns-nav">
+        <span></span>
+        <button class="ns-btn ns-btn-primary" id="btn-to-1" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- Step 1: Date & Time -->
+    <section class="ns-panel" id="panel-1" hidden>
+      <h2 class="ns-section-title">Choose a date</h2>
+      <div class="ns-date-strip" id="date-strip"></div>
+
+      <div id="time-section" hidden>
+        <h2 class="ns-section-title">Choose a time</h2>
+        <p class="ns-hint">Struck-through times are already booked.</p>
+        <div class="ns-time-grid" id="time-grid"></div>
+      </div>
+
+      <div class="ns-nav">
+        <button class="ns-btn ns-btn-ghost" id="btn-1-back">Back</button>
+        <button class="ns-btn ns-btn-primary" id="btn-to-2" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Details -->
+    <section class="ns-panel" id="panel-2" hidden>
+      <h2 class="ns-section-title">Your details</h2>
+      <div class="ns-summary" id="summary"></div>
+
+      <form class="ns-form-grid" id="details-form" novalidate>
+        <div class="ns-field">
+          <label for="f-name">Full name</label>
+          <input id="f-name" type="text" placeholder="Your name" />
+          <div class="ns-error" id="err-name" hidden></div>
+        </div>
+        <div class="ns-field">
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" type="text" placeholder="03xx xxxxxxx" />
+          <div class="ns-error" id="err-phone" hidden></div>
+        </div>
+        <div class="ns-field">
+          <label for="f-email">Email (optional)</label>
+          <input id="f-email" type="text" placeholder="you@example.com" />
+          <div class="ns-error" id="err-email" hidden></div>
+        </div>
+        <div class="ns-field">
+          <label for="f-notes">Notes for your stylist (optional)</label>
+          <textarea id="f-notes" placeholder="Anything we should know before your visit?"></textarea>
+        </div>
+      </form>
+
+      <div class="ns-nav">
+        <button class="ns-btn ns-btn-ghost" id="btn-2-back">Back</button>
+        <button class="ns-btn ns-btn-primary" id="btn-confirm">Confirm appointment</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Confirmation -->
+    <section class="ns-panel" id="panel-3" hidden>
+      <div class="ns-ticket">
+        <div class="ns-ticket-top">
+          <div class="ns-ticket-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+              <path d="M5 12l5 5 9-10" />
+            </svg>
+          </div>
+          <div class="ns-ticket-ref" id="tk-ref"></div>
+          <h2 class="ns-ticket-service" id="tk-service"></h2>
+          <p class="ns-ticket-sub">You're booked at your-studio-name, Lahore</p>
+        </div>
+        <div class="ns-ticket-divider"></div>
+        <div class="ns-ticket-details">
+          <div>
+            <div class="ns-ticket-label">Date</div>
+            <div class="ns-ticket-value" id="tk-date"></div>
+          </div>
+          <div>
+            <div class="ns-ticket-label">Time</div>
+            <div class="ns-ticket-value" id="tk-time"></div>
+          </div>
+          <div>
+            <div class="ns-ticket-label">Stylist</div>
+            <div class="ns-ticket-value" id="tk-stylist"></div>
+          </div>
+          <div>
+            <div class="ns-ticket-label">Duration</div>
+            <div class="ns-ticket-value" id="tk-duration"></div>
+          </div>
+          <div>
+            <div class="ns-ticket-label">Guest</div>
+            <div class="ns-ticket-value" id="tk-guest"></div>
+          </div>
+          <div>
+            <div class="ns-ticket-label">Total</div>
+            <div class="ns-ticket-value" id="tk-total"></div>
+          </div>
+        </div>
+        <div class="ns-ticket-note" id="tk-note"></div>
+        <div class="ns-ticket-footer">
+          <button class="ns-btn ns-btn-ghost" id="btn-reset">Book another appointment</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
